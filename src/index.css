@@ -1,1 +1,6 @@
 @import "tailwindcss";
+@plugin "daisyui";
+
+@theme {
+  --color-primary-400: #101010;
+}
