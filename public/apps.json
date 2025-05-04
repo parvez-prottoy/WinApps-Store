@@ -1,0 +1,646 @@
+[
+  {
+    "id": "app001",
+    "name": "TaskTango",
+    "developer": "Tango Solutions",
+    "thumbnail": "https://i.ibb.co/tasktango-thumb.jpg",
+    "banner": "https://i.ibb.co/tasktango-banner.jpg",
+    "downloads": 4200000,
+    "category": "Productivity",
+    "rating": 4.7,
+    "description": "TaskTango streamlines your workflow with smart task management and seamless team collaboration.",
+    "features": [
+      "Smart task prioritization",
+      "Cloud syncing",
+      "Team dashboards"
+    ],
+    "reviews": [
+      {
+        "user": "work_wiz",
+        "rating": 5,
+        "comment": "Super intuitive! Helps me manage my projects effortlessly."
+      }
+    ]
+  },
+  {
+    "id": "app002",
+    "name": "FocusForge",
+    "developer": "MindCraft Apps",
+    "thumbnail": "https://i.ibb.co/focusforge-thumb.jpg",
+    "banner": "https://i.ibb.co/focusforge-banner.jpg",
+    "downloads": 3800000,
+    "category": "Productivity",
+    "rating": 4.8,
+    "description": "FocusForge boosts your productivity with distraction-free timers and progress tracking.",
+    "features": ["Pomodoro timers", "Focus analytics", "App blocker"],
+    "reviews": [
+      {
+        "user": "deep_worker",
+        "rating": 4,
+        "comment": "Great for focus, but needs more timer customization."
+      }
+    ]
+  },
+  {
+    "id": "app003",
+    "name": "PlanPulse",
+    "developer": "Pulse Productivity",
+    "thumbnail": "https://i.ibb.co/planpulse-thumb.jpg",
+    "banner": "https://i.ibb.co/planpulse-banner.jpg",
+    "downloads": 3100000,
+    "category": "Productivity",
+    "rating": 4.6,
+    "description": "PlanPulse organizes your day with intuitive planning tools and goal-setting features.",
+    "features": ["Goal tracking", "Calendar sync", "Habit builder"],
+    "reviews": [
+      {
+        "user": "planner_guru",
+        "rating": 5,
+        "comment": "Love the clean interface and goal tracking!"
+      }
+    ]
+  },
+  {
+    "id": "app004",
+    "name": "WorkWave",
+    "developer": "WaveWorks Inc.",
+    "thumbnail": "https://i.ibb.co/workwave-thumb.jpg",
+    "banner": "https://i.ibb.co/workwave-banner.jpg",
+    "downloads": 4500000,
+    "category": "Productivity",
+    "rating": 4.9,
+    "description": "WorkWave enhances team productivity with real-time collaboration and task automation.",
+    "features": ["Task automation", "Team chat", "Progress reports"],
+    "reviews": [
+      {
+        "user": "team_lead",
+        "rating": 5,
+        "comment": "Transformed our team's workflow!"
+      }
+    ]
+  },
+  {
+    "id": "app005",
+    "name": "NoteNinja",
+    "developer": "Ninja Notes Ltd.",
+    "thumbnail": "https://i.ibb.co/noteninja-thumb.jpg",
+    "banner": "https://i.ibb.co/noteninja-banner.jpg",
+    "downloads": 2900000,
+    "category": "Productivity",
+    "rating": 4.5,
+    "description": "NoteNinja offers fast and organized note-taking with powerful search capabilities.",
+    "features": ["Quick note capture", "Tag-based search", "Cross-device sync"],
+    "reviews": [
+      {
+        "user": "note_taker",
+        "rating": 4,
+        "comment": "Really handy, but sync can be slow sometimes."
+      }
+    ]
+  },
+  {
+    "id": "app006",
+    "name": "TimeTide",
+    "developer": "Tide Technologies",
+    "thumbnail": "https://i.ibb.co/timetide-thumb.jpg",
+    "banner": "https://i.ibb.co/timetide-banner.jpg",
+    "downloads": 3300000,
+    "category": "Productivity",
+    "rating": 4.7,
+    "description": "TimeTide tracks your time and provides insights to optimize your daily routine.",
+    "features": ["Time tracking", "Productivity reports", "Idle detection"],
+    "reviews": [
+      {
+        "user": "time_saver",
+        "rating": 5,
+        "comment": "Helps me understand where my time goes!"
+      }
+    ]
+  },
+  {
+    "id": "app007",
+    "name": "GoalGuru",
+    "developer": "Guru Apps",
+    "thumbnail": "https://i.ibb.co/goalguru-thumb.jpg",
+    "banner": "https://i.ibb.co/goalguru-banner.jpg",
+    "downloads": 2700000,
+    "category": "Productivity",
+    "rating": 4.6,
+    "description": "GoalGuru helps you set and achieve personal and professional goals with guided plans.",
+    "features": ["Goal templates", "Milestone tracking", "Motivational tips"],
+    "reviews": [
+      {
+        "user": "dream_chaser",
+        "rating": 4,
+        "comment": "Good for goal setting, but notifications are a bit much."
+      }
+    ]
+  },
+  {
+    "id": "app008",
+    "name": "SyncSphere",
+    "developer": "Sphere Solutions",
+    "thumbnail": "https://i.ibb.co/syncsphere-thumb.jpg",
+    "banner": "https://i.ibb.co/syncsphere-banner.jpg",
+    "downloads": 4000000,
+    "category": "Productivity",
+    "rating": 4.8,
+    "description": "SyncSphere keeps all your devices in sync with secure file and task management.",
+    "features": ["File syncing", "Task integration", "End-to-end encryption"],
+    "reviews": [
+      {
+        "user": "sync_master",
+        "rating": 5,
+        "comment": "Seamless syncing across all my devices!"
+      }
+    ]
+  },
+  {
+    "id": "app009",
+    "name": "StarStrike",
+    "developer": "Cosmo Games",
+    "thumbnail": "https://i.ibb.co/starstrike-thumb.jpg",
+    "banner": "https://i.ibb.co/starstrike-banner.jpg",
+    "downloads": 12000000,
+    "category": "Gaming",
+    "rating": 4.9,
+    "description": "StarStrike is an epic space shooter with stunning visuals and intense battles.",
+    "features": [
+      "Space combat missions",
+      "Ship customization",
+      "Multiplayer arenas"
+    ],
+    "reviews": [
+      {
+        "user": "space_ace",
+        "rating": 5,
+        "comment": "Best space shooter I've played!"
+      }
+    ]
+  },
+  {
+    "id": "app010",
+    "name": "MythicRealm",
+    "developer": "Legend Studios",
+    "thumbnail": "https://i.ibb.co/mythicrealm-thumb.jpg",
+    "banner": "https://i.ibb.co/mythicrealm-banner.jpg",
+    "downloads": 9500000,
+    "category": "Gaming",
+    "rating": 4.8,
+    "description": "MythicRealm is a fantasy RPG with deep lore and cooperative gameplay.",
+    "features": ["Open-world exploration", "Guild system", "Epic boss battles"],
+    "reviews": [
+      {
+        "user": "rpg_fan",
+        "rating": 5,
+        "comment": "The story and world are incredible!"
+      }
+    ]
+  },
+  {
+    "id": "app011",
+    "name": "SpeedSurge",
+    "developer": "RaceTrack Games",
+    "thumbnail": "https://i.ibb.co/speedsurge-thumb.jpg",
+    "banner": "https://i.ibb.co/speedsurge-banner.jpg",
+    "downloads": 8000000,
+    "category": "Gaming",
+    "rating": 4.7,
+    "description": "SpeedSurge delivers high-octane racing with realistic physics and global leaderboards.",
+    "features": ["Realistic car physics", "Online races", "Car customization"],
+    "reviews": [
+      {
+        "user": "speed_demon",
+        "rating": 4,
+        "comment": "Fun racing game, but needs more tracks."
+      }
+    ]
+  },
+  {
+    "id": "app012",
+    "name": "PuzzlePeak",
+    "developer": "BrainTease Studios",
+    "thumbnail": "https://i.ibb.co/puzzlepeak-thumb.jpg",
+    "banner": "https://i.ibb.co/puzzlepeak-banner.jpg",
+    "downloads": 6000000,
+    "category": "Gaming",
+    "rating": 4.6,
+    "description": "PuzzlePeak challenges your brain with creative puzzles and relaxing visuals.",
+    "features": ["Hundreds of puzzles", "Daily challenges", "Relaxing music"],
+    "reviews": [
+      {
+        "user": "puzzle_pro",
+        "rating": 5,
+        "comment": "Addictive and relaxing at the same time!"
+      }
+    ]
+  },
+  {
+    "id": "app013",
+    "name": "WarWield",
+    "developer": "BattleForge Games",
+    "thumbnail": "https://i.ibb.co/warwield-thumb.jpg",
+    "banner": "https://i.ibb.co/warwield-banner.jpg",
+    "downloads": 11000000,
+    "category": "Gaming",
+    "rating": 4.8,
+    "description": "WarWield is a strategic war game with real-time battles and alliance building.",
+    "features": ["Real-time strategy", "Alliance wars", "Base building"],
+    "reviews": [
+      {
+        "user": "war_lord",
+        "rating": 5,
+        "comment": "Love the strategic depth and team play!"
+      }
+    ]
+  },
+  {
+    "id": "app014",
+    "name": "AdventureAxis",
+    "developer": "QuestCore Studios",
+    "thumbnail": "https://i.ibb.co/adventureaxis-thumb.jpg",
+    "banner": "https://i.ibb.co/adventureaxis-banner.jpg",
+    "downloads": 7000000,
+    "category": "Gaming",
+    "rating": 4.7,
+    "description": "AdventureAxis offers thrilling exploration in a vibrant open-world adventure.",
+    "features": [
+      "Dynamic world events",
+      "Character progression",
+      "Co-op quests"
+    ],
+    "reviews": [
+      {
+        "user": "explorer_kid",
+        "rating": 4,
+        "comment": "Great adventure, but some bugs need fixing."
+      }
+    ]
+  },
+  {
+    "id": "app015",
+    "name": "BlitzBrawl",
+    "developer": "ActionPulse Games",
+    "thumbnail": "https://i.ibb.co/blitzbrawl-thumb.jpg",
+    "banner": "https://i.ibb.co/blitzbrawl-banner.jpg",
+    "downloads": 8500000,
+    "category": "Gaming",
+    "rating": 4.9,
+    "description": "BlitzBrawl is a fast-paced battle royale with intense action and quick matches.",
+    "features": ["Battle royale mode", "Custom skins", "Team play"],
+    "reviews": [
+      {
+        "user": "brawl_star",
+        "rating": 5,
+        "comment": "Super fun and addictive!"
+      }
+    ]
+  },
+  {
+    "id": "app016",
+    "name": "MysticMatch",
+    "developer": "MatchMagic Studios",
+    "thumbnail": "https://i.ibb.co/mysticmatch-thumb.jpg",
+    "banner": "https://i.ibb.co/mysticmatch-banner.jpg",
+    "downloads": 5000000,
+    "category": "Gaming",
+    "rating": 4.5,
+    "description": "MysticMatch combines match-3 gameplay with magical themes and story-driven quests.",
+    "features": ["Match-3 puzzles", "Story quests", "Power-ups"],
+    "reviews": [
+      {
+        "user": "match_maven",
+        "rating": 4,
+        "comment": "Fun game, but levels get repetitive."
+      }
+    ]
+  },
+  {
+    "id": "app017",
+    "name": "LearnSphere",
+    "developer": "EduSphere Inc.",
+    "thumbnail": "https://i.ibb.co/learnsphere-thumb.jpg",
+    "banner": "https://i.ibb.co/learnsphere-banner.jpg",
+    "downloads": 3200000,
+    "category": "Education",
+    "rating": 4.8,
+    "description": "LearnSphere offers interactive courses on a wide range of subjects for all ages.",
+    "features": ["Video lessons", "Quizzes", "Certificate courses"],
+    "reviews": [
+      {
+        "user": "knowledge_seeker",
+        "rating": 5,
+        "comment": "Amazing content and easy to follow!"
+      }
+    ]
+  },
+  {
+    "id": "app018",
+    "name": "QuizQuest",
+    "developer": "BrainBoost Apps",
+    "thumbnail": "https://i.ibb.co/quizquest-thumb.jpg",
+    "banner": "https://i.ibb.co/quizquest-banner.jpg",
+    "downloads": 2800000,
+    "category": "Education",
+    "rating": 4.6,
+    "description": "QuizQuest makes learning fun with engaging quizzes across various subjects.",
+    "features": [
+      "Subject-specific quizzes",
+      "Progress tracking",
+      "Leaderboards"
+    ],
+    "reviews": [
+      {
+        "user": "quiz_whiz",
+        "rating": 4,
+        "comment": "Great for test prep, but needs more subjects."
+      }
+    ]
+  },
+  {
+    "id": "app019",
+    "name": "MathMaverick",
+    "developer": "NumberNinja Ltd.",
+    "thumbnail": "https://i.ibb.co/mathmaverick-thumb.jpg",
+    "banner": "https://i.ibb.co/mathmaverick-banner.jpg",
+    "downloads": 2500000,
+    "category": "Education",
+    "rating": 4.7,
+    "description": "MathMaverick helps students master math through fun games and challenges.",
+    "features": ["Math games", "Skill levels", "Parent reports"],
+    "reviews": [
+      {
+        "user": "math_kid",
+        "rating": 5,
+        "comment": "Makes math so much fun!"
+      }
+    ]
+  },
+  {
+    "id": "app020",
+    "name": "LangLeap",
+    "developer": "Polyglot Apps",
+    "thumbnail": "https://i.ibb.co/langleap-thumb.jpg",
+    "banner": "https://i.ibb.co/langleap-banner.jpg",
+    "downloads": 3500000,
+    "category": "Education",
+    "rating": 4.9,
+    "description": "LangLeap teaches languages through immersive lessons and real-world conversations.",
+    "features": ["Speech recognition", "Cultural lessons", "Daily practice"],
+    "reviews": [
+      {
+        "user": "language_lover",
+        "rating": 5,
+        "comment": "Best app for learning Spanish!"
+      }
+    ]
+  },
+  {
+    "id": "app021",
+    "name": "ScienceSpark",
+    "developer": "SciTech Solutions",
+    "thumbnail": "https://i.ibb.co/sciencespark-thumb.jpg",
+    "banner": "https://i.ibb.co/sciencespark-banner.jpg",
+    "downloads": 2700000,
+    "category": "Education",
+    "rating": 4.6,
+    "description": "ScienceSpark ignites curiosity with interactive science experiments and lessons.",
+    "features": ["Virtual experiments", "Video tutorials", "Quiz challenges"],
+    "reviews": [
+      {
+        "user": "science_geek",
+        "rating": 4,
+        "comment": "Fun experiments, but some are too basic."
+      }
+    ]
+  },
+  {
+    "id": "app022",
+    "name": "HistoryHub",
+    "developer": "TimeTravel Apps",
+    "thumbnail": "https://i.ibb.co/historyhub-thumb.jpg",
+    "banner": "https://i.ibb.co/historyhub-banner.jpg",
+    "downloads": 2300000,
+    "category": "Education",
+    "rating": 4.7,
+    "description": "HistoryHub brings history to life with interactive timelines and stories.",
+    "features": [
+      "Interactive timelines",
+      "Historical quizzes",
+      "Story-driven content"
+    ],
+    "reviews": [
+      {
+        "user": "history_buff",
+        "rating": 5,
+        "comment": "Makes history so engaging!"
+      }
+    ]
+  },
+  {
+    "id": "app023",
+    "name": "SkillSurge",
+    "developer": "LearnFast Inc.",
+    "thumbnail": "https://i.ibb.co/skillsurge-thumb.jpg",
+    "banner": "https://i.ibb.co/skillsurge-banner.jpg",
+    "downloads": 3000000,
+    "category": "Education",
+    "rating": 4.8,
+    "description": "SkillSurge offers bite-sized lessons to master new skills quickly and effectively.",
+    "features": ["Micro-learning", "Skill badges", "Progress analytics"],
+    "reviews": [
+      {
+        "user": "skill_seeker",
+        "rating": 5,
+        "comment": "Perfect for learning on the go!"
+      }
+    ]
+  },
+  {
+    "id": "app024",
+    "name": "BrainBoost",
+    "developer": "MindMeld Apps",
+    "thumbnail": "https://i.ibb.co/brainboost-thumb.jpg",
+    "banner": "https://i.ibb.co/brainboost-banner.jpg",
+    "downloads": 2600000,
+    "category": "Education",
+    "rating": 4.5,
+    "description": "BrainBoost enhances cognitive skills with fun brain games and exercises.",
+    "features": ["Brain teasers", "Memory games", "Performance tracking"],
+    "reviews": [
+      {
+        "user": "brainiac",
+        "rating": 4,
+        "comment": "Fun games, but needs more variety."
+      }
+    ]
+  },
+  {
+    "id": "app025",
+    "name": "CodeCrusader",
+    "developer": "CodeQuest Ltd.",
+    "thumbnail": "https://i.ibb.co/codecrusader-thumb.jpg",
+    "banner": "https://i.ibb.co/codecrusader-banner.jpg",
+    "downloads": 1800000,
+    "category": "Coding",
+    "rating": 4.8,
+    "description": "CodeCrusader teaches coding through interactive quests and real-world projects.",
+    "features": [
+      "Project-based learning",
+      "Multiple languages",
+      "Code playground"
+    ],
+    "reviews": [
+      {
+        "user": "code_knight",
+        "rating": 5,
+        "comment": "Makes coding feel like an adventure!"
+      }
+    ]
+  },
+  {
+    "id": "app026",
+    "name": "ScriptSprint",
+    "developer": "FastCode Apps",
+    "thumbnail": "https://i.ibb.co/scriptsprint-thumb.jpg",
+    "banner": "https://i.ibb.co/scriptsprint-banner.jpg",
+    "downloads": 1500000,
+    "category": "Coding",
+    "rating": 4.7,
+    "description": "ScriptSprint offers quick coding challenges to hone your programming skills.",
+    "features": ["Daily challenges", "Leaderboards", "Code reviews"],
+    "reviews": [
+      {
+        "user": "script_star",
+        "rating": 5,
+        "comment": "Perfect for daily coding practice!"
+      }
+    ]
+  },
+  {
+    "id": "app027",
+    "name": "DevDive",
+    "developer": "TechTide Solutions",
+    "thumbnail": "https://i.ibb.co/devdive-thumb.jpg",
+    "banner": "https://i.ibb.co/devdive-banner.jpg",
+    "downloads": 2000000,
+    "category": "Coding",
+    "rating": 4.9,
+    "description": "DevDive provides in-depth tutorials and projects for aspiring developers.",
+    "features": ["Advanced tutorials", "Portfolio projects", "Mentor feedback"],
+    "reviews": [
+      {
+        "user": "dev_dreamer",
+        "rating": 5,
+        "comment": "Helped me build my first app!"
+      }
+    ]
+  },
+  {
+    "id": "app028",
+    "name": "ByteBlitz",
+    "developer": "CodeStorm Inc.",
+    "thumbnail": "https://i.ibb.co/byteblitz-thumb.jpg",
+    "banner": "https://i.ibb.co/byteblitz-banner.jpg",
+    "downloads": 1700000,
+    "category": "Coding",
+    "rating": 4.6,
+    "description": "ByteBlitz gamifies coding with fun challenges and competitive leaderboards.",
+    "features": ["Gamified coding", "Team challenges", "Skill badges"],
+    "reviews": [
+      {
+        "user": "byte_buster",
+        "rating": 4,
+        "comment": "Fun, but some challenges are too tough."
+      }
+    ]
+  },
+  {
+    "id": "app029",
+    "name": "HackHorizon",
+    "developer": "CyberCore Apps",
+    "thumbnail": "https://i.ibb.co/hackhorizon-thumb.jpg",
+    "banner": "https://i.ibb.co/hackhorizon-banner.jpg",
+    "downloads": 1900000,
+    "category": "Coding",
+    "rating": 4.8,
+    "description": "HackHorizon teaches ethical hacking and coding through simulated challenges.",
+    "features": [
+      "Hacking simulations",
+      "Security tutorials",
+      "Progress tracking"
+    ],
+    "reviews": [
+      {
+        "user": "hack_hero",
+        "rating": 5,
+        "comment": "Awesome for learning cybersecurity!"
+      }
+    ]
+  },
+  {
+    "id": "app030",
+    "name": "LogicLab",
+    "developer": "ThinkCode Studios",
+    "thumbnail": "https://i.ibb.co/logiclab-thumb.jpg",
+    "banner": "https://i.ibb.co/logiclab-banner.jpg",
+    "downloads": 1600000,
+    "category": "Coding",
+    "rating": 4.7,
+    "description": "LogicLab sharpens your coding logic with puzzles and algorithmic challenges.",
+    "features": [
+      "Algorithm puzzles",
+      "Step-by-step solutions",
+      "Community forums"
+    ],
+    "reviews": [
+      {
+        "user": "logic_wiz",
+        "rating": 5,
+        "comment": "Great for improving problem-solving skills!"
+      }
+    ]
+  },
+  {
+    "id": "app031",
+    "name": "CodeCraft",
+    "developer": "BuildEasy Apps",
+    "thumbnail": "https://i.ibb.co/codecraft-thumb.jpg",
+    "banner": "https://i.ibb.co/codecraft-banner.jpg",
+    "downloads": 2100000,
+    "category": "Coding",
+    "rating": 4.9,
+    "description": "CodeCraft guides beginners to build real apps with hands-on coding lessons.",
+    "features": [
+      "Beginner-friendly",
+      "App-building projects",
+      "Live code editor"
+    ],
+    "reviews": [
+      {
+        "user": "new_coder",
+        "rating": 5,
+        "comment": "Perfect for coding newbies!"
+      }
+    ]
+  },
+  {
+    "id": "app032",
+    "name": "SyntaxSage",
+    "developer": "WiseCode Ltd.",
+    "thumbnail": "https://i.ibb.co/syntaxsage-thumb.jpg",
+    "banner": "https://i.ibb.co/syntaxsage-banner.jpg",
+    "downloads": 1400000,
+    "category": "Coding",
+    "rating": 4.6,
+    "description": "SyntaxSage offers quick references and tutorials for popular programming languages.",
+    "features": ["Syntax guides", "Quick tutorials", "Offline access"],
+    "reviews": [
+      {
+        "user": "syntax_pro",
+        "rating": 4,
+        "comment": "Handy reference, but needs more languages."
+      }
+    ]
+  }
+]

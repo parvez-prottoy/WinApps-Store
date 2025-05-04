@@ -6,7 +6,9 @@ export default function RootLayout() {
   return (
     <>
       <Header />
-      <Outlet />
+      <main className="min-h-[calc(100vh-428px)] container">
+        <Outlet />
+      </main>
       <Footer />
     </>
   );

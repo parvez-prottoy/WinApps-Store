@@ -2,6 +2,7 @@
 @plugin "daisyui";
 
 @theme {
+  --color-primary-300: #1c1c1c;
   --color-primary-400: #101010;
   --color-primary-500: #1a1a1e;
   --color-info-400: #60cdff;

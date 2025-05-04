@@ -2,7 +2,7 @@ import { CgFacebook } from "react-icons/cg";
 import { BsInstagram, BsLinkedin, BsTwitter } from "react-icons/bs";
 export default function Footer() {
   return (
-    <footer className="bg-primary-content-500 w-full p-6 lg:p-9">
+    <footer className="bg-primary-500 w-full p-6 lg:p-9">
       <div className="container flex justify-between gap-[30px] flex-wrap w-full">
         <div className="lg:w-[25%]">
           <h3 className="text-[1.2rem] font-semibold text-white mb-2">

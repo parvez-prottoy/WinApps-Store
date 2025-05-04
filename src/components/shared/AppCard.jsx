@@ -1,0 +1,25 @@
+import { FaStar } from "react-icons/fa";
+export default function AppCard({ app }) {
+  const { id, name, category, rating, downloads, thumbnail } = app;
+
+  return (
+    <div
+      key={id}
+      className="flex gap-6 p-4 items-center bg-primary-400/40 rounded-xl"
+    >
+      <img className="w-20 h-20" src={thumbnail} alt="" />
+      <div className="space-y-2">
+        <h3 className="text-lg font-semibold">{name}</h3>
+        <div className="flex gap-2 text-sm text-gray-400">
+          <p className="flex items-center gap-1">
+            {rating}
+            <FaStar />
+            <span>|</span>
+            {category}
+          </p>
+        </div>
+        <p className="text-sm text-gray-300">Downloads {downloads}</p>
+      </div>
+    </div>
+  );
+}
