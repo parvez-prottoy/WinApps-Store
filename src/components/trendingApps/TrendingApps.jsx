@@ -15,7 +15,7 @@ export default function TrendingApps() {
     setLoading(false);
   }, [apps]);
   return (
-    <section className="bg-primary-300 p-10 rounded-md">
+    <section className="bg-primary-300 p-10 rounded-md mt-14">
       <h1 className="text-3xl font-bold">Trending Apps</h1>
       <hr className="my-6 text-gray-400" />
       <div className="grid grid-cols-4 gap-8">

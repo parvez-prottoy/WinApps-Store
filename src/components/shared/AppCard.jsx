@@ -5,7 +5,7 @@ export default function AppCard({ app }) {
   return (
     <div
       key={id}
-      className="flex gap-6 p-4 items-center bg-primary-400/40 rounded-xl"
+      className="flex gap-6 p-4 items-center bg-gray-600/20 shadow-2xl rounded-xl cursor-pointer hover:bg-gray-600/40"
     >
       <img className="w-20 h-20" src={thumbnail} alt="" />
       <div className="space-y-2">
