@@ -22,9 +22,12 @@ export default function Header() {
         </ul>
         {/* Buttons */}
         <div className="hidden sm:block">
-          <button className="btn bg-info-400 text-primary-500 px-6">
+          <Link
+            to="/auth/login"
+            className="btn bg-info-400 text-primary-500 px-6"
+          >
             Login <CiLogin />
-          </button>
+          </Link>
         </div>
       </div>
     </header>
