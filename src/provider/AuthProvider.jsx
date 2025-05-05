@@ -82,9 +82,22 @@ export default function AuthProvider({ children }) {
       setLoading(false);
     }
   };
+  // logoutUser
+  const logoutUser = async () => {
+    await auth.signOut();
+    setUser(null);
+    toast.success("User logged out successfully");
+  };
   return (
     <AuthContext.Provider
-      value={{ isLoading, isError, errorMessage, registerUser, user }}
+      value={{
+        isLoading,
+        isError,
+        errorMessage,
+        registerUser,
+        user,
+        logoutUser,
+      }}
     >
       {children}
     </AuthContext.Provider>

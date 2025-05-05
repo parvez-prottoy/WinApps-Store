@@ -5,7 +5,7 @@ import { use } from "react";
 import AuthContext from "../../context/AuthContext";
 
 export default function Header() {
-  const { user, isLoading } = use(AuthContext);
+  const { user, isLoading, logoutUser } = use(AuthContext);
   const { displayName, photoURL } = user || {};
   return (
     <header className="bg-[#000000] h-[84px] flex items-center">
@@ -41,7 +41,6 @@ export default function Header() {
                     src={photoURL}
                     className="w-10 h-10 rounded-full"
                     alt=""
-                    srcset=""
                   />
                 ) : (
                   displayName && (
@@ -50,12 +49,12 @@ export default function Header() {
                     </div>
                   )
                 )}
-                <Link
-                  to="/auth/login"
+                <button
+                  onClick={logoutUser}
                   className="btn bg-info-400 text-primary-500 px-6"
                 >
                   Logout
-                </Link>
+                </button>
               </div>
             ))}
         </div>
