@@ -3,7 +3,7 @@ import { Link } from "react-router";
 
 export default function LoginPage() {
   return (
-    <div className="w-full max-w-md p-8 space-y-3 rounded-xl bg-primary-300 mx-auto">
+    <div className="container w-full max-w-md  p-8 space-y-3 rounded-xl bg-primary-300 mx-auto">
       <h1 className="text-2xl font-bold text-center">Login User</h1>
       <form noValidate="" action="" className="space-y-6">
         <div className="space-y-1 text-sm">
