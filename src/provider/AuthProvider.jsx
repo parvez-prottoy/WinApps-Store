@@ -1,7 +1,7 @@
 import AuthContext from "../context/AuthContext";
 import auth from "../config/firebase.config";
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   validateConfirmPassword,
   validateEmail,
@@ -11,6 +11,7 @@ import {
 import toast from "react-hot-toast";
 
 export default function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
   const [isLoading, setLoading] = useState(false);
   const [isError, setError] = useState(false);
   const [errorMessage, setErrorMessage] = useState({
@@ -18,7 +19,15 @@ export default function AuthProvider({ children }) {
     email: "",
     password: "",
     confirmPassword: "",
+    error: "",
   });
+  useEffect(() => {
+    const unsubscribe = auth.onAuthStateChanged((user) => {
+      setUser(user);
+      setLoading(false);
+    });
+    return () => unsubscribe();
+  }, []);
   // registerUser
   const registerUser = async ({
     name,
@@ -65,6 +74,9 @@ export default function AuthProvider({ children }) {
       toast.success("User created successfully");
       return true;
     } catch (error) {
+      setErrorMessage({
+        error: error.message,
+      });
       console.log(error.message);
       setError(true);
       setLoading(false);
@@ -72,7 +84,7 @@ export default function AuthProvider({ children }) {
   };
   return (
     <AuthContext.Provider
-      value={{ isLoading, isError, errorMessage, registerUser }}
+      value={{ isLoading, isError, errorMessage, registerUser, user }}
     >
       {children}
     </AuthContext.Provider>

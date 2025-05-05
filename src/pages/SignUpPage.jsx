@@ -37,6 +37,9 @@ export default function SignUpPage() {
   return (
     <div className="container w-full max-w-md p-8 space-y-3 rounded-xl bg-primary-300 mx-auto">
       <h1 className="text-2xl font-bold text-center">Register User</h1>
+      {errorMessage.error && (
+        <p className="text-red-500 text-center">{errorMessage.error}</p>
+      )}
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="space-y-1 text-sm">
           <label htmlFor="name" className="text-[15px] text-text font-[400]">

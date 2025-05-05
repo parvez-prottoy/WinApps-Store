@@ -1,8 +1,12 @@
 import { Link, NavLink } from "react-router";
 import logo from "../../assets/logo.svg";
 import { CiLogin } from "react-icons/ci";
+import { use } from "react";
+import AuthContext from "../../context/AuthContext";
 
 export default function Header() {
+  const { user, isLoading } = use(AuthContext);
+  const { displayName, photoURL } = user || {};
   return (
     <header className="bg-[#000000] h-[84px] flex items-center">
       <div className="container flex items-center justify-between">
@@ -22,12 +26,38 @@ export default function Header() {
         </ul>
         {/* Buttons */}
         <div className="hidden sm:block">
-          <Link
-            to="/auth/login"
-            className="btn bg-info-400 text-primary-500 px-6"
-          >
-            Login <CiLogin />
-          </Link>
+          {!isLoading &&
+            (!user ? (
+              <Link
+                to="/auth/login"
+                className="btn bg-info-400 text-primary-500 px-6"
+              >
+                Login <CiLogin />
+              </Link>
+            ) : (
+              <div className="flex items-center gap-6">
+                {photoURL ? (
+                  <img
+                    src={photoURL}
+                    className="w-10 h-10 rounded-full"
+                    alt=""
+                    srcset=""
+                  />
+                ) : (
+                  displayName && (
+                    <div className="w-10 h-10 bg-primary-300 rounded-full flex items-center justify-center font-bold cursor-pointer">
+                      {displayName[0]}
+                    </div>
+                  )
+                )}
+                <Link
+                  to="/auth/login"
+                  className="btn bg-info-400 text-primary-500 px-6"
+                >
+                  Logout
+                </Link>
+              </div>
+            ))}
         </div>
       </div>
     </header>
