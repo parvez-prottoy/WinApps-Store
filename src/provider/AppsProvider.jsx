@@ -7,12 +7,12 @@ export default function AppsProvider({ children }) {
   useEffect(() => {
     const fetchApps = async () => {
       try {
-        const response = await fetch("apps.json");
+        const response = await fetch("/apps.json");
         const data = await response.json();
         seApps(data);
         setLoading(false);
       } catch (error) {
-        console.log(error);
+        console.log(error.message);
       }
     };
     fetchApps();

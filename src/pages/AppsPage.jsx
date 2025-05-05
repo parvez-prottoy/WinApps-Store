@@ -12,7 +12,6 @@ export default function AppsPage() {
     setCategories(categories);
     setLoading(false);
   }, [apps]);
-  console.log(categories);
   return (
     <>
       <TrendingApps />

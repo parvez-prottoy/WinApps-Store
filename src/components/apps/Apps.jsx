@@ -6,9 +6,8 @@ export default function Apps({ categoryName, apps }) {
     <section className="mt-14">
       <h1 className="text-3xl font-bold mb-6">{categoryName} Apps</h1>
       <div className="grid grid-cols-4 gap-8">
-        {categoryApps.map((app) => (
-          <AppCard key={app.id} app={app} />
-        ))}
+        {categoryApps &&
+          categoryApps.map((app) => <AppCard key={app.id} app={app} />)}
       </div>
     </section>
   );
