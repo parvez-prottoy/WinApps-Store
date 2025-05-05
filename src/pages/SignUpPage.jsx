@@ -1,7 +1,11 @@
+import { use } from "react";
 import { FaGoogle, FaGithub, FaFacebook } from "react-icons/fa";
 import { Link } from "react-router";
+import AuthContext from "../context/AuthContext";
 
 export default function SignUpPage() {
+  const { name } = use(AuthContext);
+  console.log(name);
   return (
     <div className="container w-full max-w-md p-8 space-y-3 rounded-xl bg-primary-300 mx-auto">
       <h1 className="text-2xl font-bold text-center">Register User</h1>
@@ -19,7 +23,7 @@ export default function SignUpPage() {
           />
         </div>
         <div className="space-y-1 text-sm">
-          <label htmlFor="name" className="text-[15px] text-text font-[400]">
+          <label htmlFor="email" className="text-[15px] text-text font-[400]">
             Email <span className="text-red-500">*</span>
           </label>
           <input
@@ -31,7 +35,10 @@ export default function SignUpPage() {
           />
         </div>
         <div className="space-y-1 text-sm">
-          <label htmlFor="name" className="text-[15px] text-text font-[400]">
+          <label
+            htmlFor="password"
+            className="text-[15px] text-text font-[400]"
+          >
             Password <span className="text-red-500">*</span>
           </label>
           <input
@@ -43,13 +50,16 @@ export default function SignUpPage() {
           />
         </div>
         <div className="space-y-1 text-sm">
-          <label htmlFor="name" className="text-[15px] text-text font-[400]">
+          <label
+            htmlFor="confirm-password"
+            className="text-[15px] text-text font-[400]"
+          >
             Confirm Password <span className="text-red-500">*</span>
           </label>
           <input
             type="password"
-            name="password"
-            id="password"
+            name="confirmPassword"
+            id="confirm-password"
             placeholder="Your password"
             className="border-border border rounded-md outline-none px-4 w-full mt-1 py-3 focus:border-info-400 transition-colors duration-300"
           />
