@@ -5,6 +5,7 @@ import AppDetail from "../components/appDetail/AppDetail";
 import AppDetailsPage from "../pages/AppDetailsPage";
 import AuthLayout from "../layouts/AuthLayout";
 import LoginPage from "../pages/LoginPage";
+import SignUpPage from "../pages/SignUpPage";
 
 const router = createBrowserRouter([
   {
@@ -26,6 +27,10 @@ const router = createBrowserRouter([
           {
             path: "/auth/login",
             Component: LoginPage,
+          },
+          {
+            path: "/auth/register",
+            Component: SignUpPage,
           },
         ],
       },

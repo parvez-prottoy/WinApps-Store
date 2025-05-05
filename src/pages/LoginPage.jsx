@@ -1,22 +1,11 @@
 import { FaGoogle, FaGithub, FaFacebook } from "react-icons/fa";
+import { Link } from "react-router";
 
 export default function LoginPage() {
   return (
     <div className="w-full max-w-md p-8 space-y-3 rounded-xl bg-primary-300 mx-auto">
       <h1 className="text-2xl font-bold text-center">Login User</h1>
       <form noValidate="" action="" className="space-y-6">
-        <div className="space-y-1 text-sm">
-          <label htmlFor="name" className="text-[15px] text-text font-[400]">
-            Name <span className="text-red-500">*</span>
-          </label>
-          <input
-            type="text"
-            name="name"
-            id="name"
-            placeholder="Your name"
-            className="border-border border rounded-md outline-none px-4 w-full mt-1 py-3 focus:border-info-400 transition-colors duration-300"
-          />
-        </div>
         <div className="space-y-1 text-sm">
           <label htmlFor="name" className="text-[15px] text-text font-[400]">
             Email <span className="text-red-500">*</span>
@@ -70,13 +59,13 @@ export default function LoginPage() {
       </div>
       <p className="text-xs text-center sm:px-6 text-gray-600 flex justify-center gap-1">
         Don't have an account?
-        <a
+        <Link
           rel="noopener noreferrer"
-          href="#"
+          to="/auth/register"
           className="underline text-gray-400 cursor-pointer"
         >
           Sign up
-        </a>
+        </Link>
       </p>
     </div>
   );
