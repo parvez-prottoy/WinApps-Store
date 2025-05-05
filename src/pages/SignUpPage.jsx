@@ -1,15 +1,43 @@
-import { use } from "react";
+import { use, useState } from "react";
 import { FaGoogle, FaGithub, FaFacebook } from "react-icons/fa";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import AuthContext from "../context/AuthContext";
 
 export default function SignUpPage() {
-  const { name } = use(AuthContext);
-  console.log(name);
+  const { registerUser, isLoading, errorMessage } = use(AuthContext);
+  const [formData, setFormData] = useState({
+    name: "",
+    photoUrl: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+  });
+  const navigate = useNavigate();
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+  };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const isSuccess = await registerUser(formData);
+    if (isSuccess) {
+      setFormData({
+        name: "",
+        photoUrl: "",
+        email: "",
+        password: "",
+        confirmPassword: "",
+      });
+      navigate("/auth/login");
+    }
+  };
   return (
     <div className="container w-full max-w-md p-8 space-y-3 rounded-xl bg-primary-300 mx-auto">
       <h1 className="text-2xl font-bold text-center">Register User</h1>
-      <form noValidate="" action="" className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-6">
         <div className="space-y-1 text-sm">
           <label htmlFor="name" className="text-[15px] text-text font-[400]">
             Name <span className="text-red-500">*</span>
@@ -18,7 +46,30 @@ export default function SignUpPage() {
             type="text"
             name="name"
             id="name"
+            onChange={handleChange}
+            value={formData.name}
             placeholder="Your name"
+            required
+            className="border-border border rounded-md outline-none px-4 w-full mt-1 py-3 focus:border-info-400 transition-colors duration-300"
+          />
+          {errorMessage.name && (
+            <p className="text-red-500  mt-2">{errorMessage.name}</p>
+          )}
+        </div>
+        <div className="space-y-1 text-sm">
+          <label
+            htmlFor="photoUrl"
+            className="text-[15px] text-text font-[400]"
+          >
+            Photo URL
+          </label>
+          <input
+            type="text"
+            name="photoUrl"
+            id="photoUrl"
+            onChange={handleChange}
+            value={formData.photoUrl}
+            placeholder="Your Photo Url"
             className="border-border border rounded-md outline-none px-4 w-full mt-1 py-3 focus:border-info-400 transition-colors duration-300"
           />
         </div>
@@ -30,9 +81,15 @@ export default function SignUpPage() {
             type="email"
             name="email"
             id="email"
+            onChange={handleChange}
+            value={formData.email}
             placeholder="Your email"
+            required
             className="border-border border rounded-md outline-none px-4 w-full mt-1 py-3 focus:border-info-400 transition-colors duration-300"
           />
+          {errorMessage.email && (
+            <p className="text-red-500  mt-2">{errorMessage.email}</p>
+          )}
         </div>
         <div className="space-y-1 text-sm">
           <label
@@ -45,9 +102,15 @@ export default function SignUpPage() {
             type="password"
             name="password"
             id="password"
+            onChange={handleChange}
+            value={formData.password}
             placeholder="Your password"
+            required
             className="border-border border rounded-md outline-none px-4 w-full mt-1 py-3 focus:border-info-400 transition-colors duration-300"
           />
+          {errorMessage.password && (
+            <p className="text-red-500  mt-2">{errorMessage.password}</p>
+          )}
         </div>
         <div className="space-y-1 text-sm">
           <label
@@ -60,12 +123,22 @@ export default function SignUpPage() {
             type="password"
             name="confirmPassword"
             id="confirm-password"
+            onChange={handleChange}
+            value={formData.confirmPassword}
             placeholder="Your password"
+            required
             className="border-border border rounded-md outline-none px-4 w-full mt-1 py-3 focus:border-info-400 transition-colors duration-300"
           />
+          {errorMessage.confirmPassword && (
+            <p className="text-red-500  mt-2">{errorMessage.confirmPassword}</p>
+          )}
         </div>
-        <button className="block w-full p-3 text-center rounded-sm bg-info-400 cursor-pointer text-primary-400 font-bold">
-          Sign Up
+        <button
+          disabled={isLoading}
+          type="submit"
+          className="block w-full p-3 text-center rounded-sm bg-info-400 cursor-pointer text-primary-400 font-bold"
+        >
+          {isLoading ? "Loading..." : "Sign Up"}
         </button>
       </form>
       <div className="flex items-center pt-4 space-x-1">
