@@ -12,4 +12,7 @@
   .container {
     @apply max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8;
   }
+  .active {
+    @apply text-info-400 border-b-2 border-info-400;
+  }
 }

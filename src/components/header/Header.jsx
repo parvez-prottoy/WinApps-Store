@@ -17,7 +17,7 @@ export default function Header() {
             <NavLink to="/">Apps</NavLink>
           </li>
           <li>
-            <NavLink to="/">My Profile</NavLink>
+            <NavLink to="/profile">My Profile</NavLink>
           </li>
         </ul>
         {/* Buttons */}
