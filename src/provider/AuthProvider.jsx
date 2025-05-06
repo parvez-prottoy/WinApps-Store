@@ -2,7 +2,10 @@ import AuthContext from "../context/AuthContext";
 import auth from "../config/firebase.config";
 import {
   createUserWithEmailAndPassword,
+  GoogleAuthProvider,
   onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signInWithPopup,
   signOut,
   updateProfile,
 } from "firebase/auth";
@@ -37,6 +40,47 @@ export default function AuthProvider({ children }) {
     });
     return () => unsubscribe();
   }, [user]);
+  // googleSignIn
+  const googleSignIn = async () => {
+    setLoading(true);
+    setError(false);
+    try {
+      const provider = new GoogleAuthProvider();
+      const userCredential = await signInWithPopup(auth, provider);
+      const user = userCredential.user;
+      setUser(user);
+      setLoading(false);
+      toast.success("User logged in successfully");
+      return true;
+    } catch (error) {
+      console.log(error.message);
+      setLoading(false);
+      toast.error("Failed to log in");
+      return false;
+    }
+  };
+  // loginUser
+  const loginUser = async ({ email, password }) => {
+    setLoading(true);
+    setError(false);
+    try {
+      const userCredential = await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+      const user = userCredential.user;
+      setUser(user);
+      setLoading(false);
+      toast.success("User logged in successfully");
+      return true;
+    } catch (error) {
+      console.log(error.message);
+      setLoading(false);
+      toast.error("Failed to log in");
+      return false;
+    }
+  };
   // registerUser
   const registerUser = async ({
     name,
@@ -118,6 +162,8 @@ export default function AuthProvider({ children }) {
         registerUser,
         user,
         logoutUser,
+        loginUser,
+        googleSignIn,
       }}
     >
       {children}

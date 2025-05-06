@@ -1,10 +1,12 @@
 import { use, useState } from "react";
-import { FaGoogle, FaGithub, FaFacebook } from "react-icons/fa";
+import { FaGoogle } from "react-icons/fa";
 import { Link, useNavigate } from "react-router";
 import AuthContext from "../context/AuthContext";
+import { ImSpinner8 } from "react-icons/im";
 
 export default function SignUpPage() {
-  const { registerUser, isLoading, errorMessage } = use(AuthContext);
+  const { registerUser, isLoading, errorMessage, googleSignIn } =
+    use(AuthContext);
   const [formData, setFormData] = useState({
     name: "",
     photoUrl: "",
@@ -32,6 +34,12 @@ export default function SignUpPage() {
         confirmPassword: "",
       });
       navigate("/auth/login");
+    }
+  };
+  const handleGoogleSignIn = async () => {
+    const isSuccess = await googleSignIn();
+    if (isSuccess) {
+      navigate("/");
     }
   };
   return (
@@ -151,15 +159,15 @@ export default function SignUpPage() {
         </p>
         <div className="flex-1 h-px sm:w-16 dark:bg-gray-300"></div>
       </div>
-      <div className="flex justify-center space-x-4">
-        <button aria-label="Log in with Google" className="p-3 rounded-sm">
-          <FaGoogle className="text-2xl cursor-pointer" />
-        </button>
-        <button aria-label="Log in with Twitter" className="p-3 rounded-sm">
-          <FaGithub className="text-2xl cursor-pointer" />
-        </button>
-        <button aria-label="Log in with GitHub" className="p-3 rounded-sm">
-          <FaFacebook className="text-2xl cursor-pointer" />
+
+      <div className="flex  flex-col items-center space-x-4">
+        <button
+          disabled={isLoading}
+          onClick={handleGoogleSignIn}
+          className="bg-black text-white rounded-md py-2 px-4 flex items-center gap-[10px] text-[1rem] cursor-pointer"
+        >
+          <FaGoogle className="text-xl cursor-pointer" />
+          {isLoading ? "Loading..." : "Continue with Google"}
         </button>
       </div>
       <p className="text-xs text-center sm:px-6 text-gray-600 flex justify-center gap-1">
