@@ -1,6 +1,5 @@
 /* eslint-disable no-unused-vars */
 import { use, useEffect } from "react";
-import logo from "../../assets/logo.svg";
 import { FaStar } from "react-icons/fa";
 
 export default function AppDetail({ app }) {
@@ -24,12 +23,14 @@ export default function AppDetail({ app }) {
     <>
       <div
         style={{
-          background: `linear-gradient(to right, ${app.gradients.start_color}, ${app.gradients.end_color})`,
+          background: `linear-gradient(to right, ${
+            gradients && gradients.start_color
+          }, ${gradients && gradients.end_color})`,
         }}
         className={` p-10 rounded-md mt-14 space-y-4`}
       >
         <div className="flex items-center gap-4">
-          <img className="w-20 h-20" src={logo} alt={name} />
+          <img className="w-20 h-20" src={thumbnail} alt={name} />
           <h2 className="text-4xl font-bold">{name}</h2>
         </div>
         <div className={`flex gap-2 text-sm text-${text_color}`}>
