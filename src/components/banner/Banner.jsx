@@ -6,10 +6,15 @@ import { Autoplay, Pagination, FreeMode } from "swiper/modules";
 import { FaStar } from "react-icons/fa";
 import { use } from "react";
 import AppsContext from "../../context/AppsContext";
+import { useNavigate } from "react-router";
 
 export default function Banner() {
   const { apps, loading } = use(AppsContext);
   const promotionsApps = apps.filter((app) => app.promotions);
+  const navigate = useNavigate();
+  const handleClick = (name) => {
+    navigate(`/apps/${name}`);
+  };
   if (loading)
     return <div className="min-h-[400px] h-[400px] animate-pulse"></div>;
   return (
@@ -59,6 +64,7 @@ export default function Banner() {
             } = app;
             return (
               <SwiperSlide
+                onClick={() => handleClick(name)}
                 style={{
                   background: `linear-gradient(to right, ${
                     gradients && gradients.start_color
