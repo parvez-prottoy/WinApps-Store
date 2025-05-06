@@ -1,9 +1,10 @@
 import { use, useState } from "react";
-import { FaGoogle, FaGithub, FaFacebook } from "react-icons/fa";
-import { Link, useNavigate } from "react-router";
+import { FaGoogle } from "react-icons/fa";
+import { Link, useLocation, useNavigate } from "react-router";
 import AuthContext from "../context/AuthContext";
 
 export default function LoginPage() {
+  const location = useLocation();
   const { loginUser, isLoading, errorMessage, googleSignIn } = use(AuthContext);
   const [formData, setFormData] = useState({
     email: "",
@@ -25,12 +26,18 @@ export default function LoginPage() {
         email: "",
         password: "",
       });
+      if (location.state) {
+        return navigate(location.state);
+      }
       navigate("/");
     }
   };
   const handleGoogleSignIn = async () => {
     const isSuccess = await googleSignIn();
     if (isSuccess) {
+      if (location.state) {
+        return navigate(location.state);
+      }
       navigate("/");
     }
   };
@@ -105,13 +112,14 @@ export default function LoginPage() {
       </div>
       <p className="text-xs text-center sm:px-6 text-gray-600 flex justify-center gap-1">
         Don't have an account?
-        <Link
+        <button
+          onClick={() => navigate("/auth/register", { state: location.state })}
           rel="noopener noreferrer"
           to="/auth/register"
           className="underline text-gray-400 cursor-pointer"
         >
           Sign up
-        </Link>
+        </button>
       </p>
     </div>
   );

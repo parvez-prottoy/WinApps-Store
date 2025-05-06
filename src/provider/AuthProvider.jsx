@@ -75,7 +75,10 @@ export default function AuthProvider({ children }) {
       toast.success("User logged in successfully");
       return true;
     } catch (error) {
-      console.log(error.message);
+      setErrorMessage((prev) => ({
+        ...prev,
+        error: error.message,
+      }));
       setLoading(false);
       toast.error("Failed to log in");
       return false;

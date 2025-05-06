@@ -1,10 +1,11 @@
 import { use, useState } from "react";
 import { FaGoogle } from "react-icons/fa";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import AuthContext from "../context/AuthContext";
-import { ImSpinner8 } from "react-icons/im";
 
 export default function SignUpPage() {
+  const location = useLocation();
+  console.log(location);
   const { registerUser, isLoading, errorMessage, googleSignIn } =
     use(AuthContext);
   const [formData, setFormData] = useState({
@@ -33,12 +34,18 @@ export default function SignUpPage() {
         password: "",
         confirmPassword: "",
       });
-      navigate("/auth/login");
+      if (location.state) {
+        return navigate(location.state);
+      }
+      navigate("/");
     }
   };
   const handleGoogleSignIn = async () => {
     const isSuccess = await googleSignIn();
     if (isSuccess) {
+      if (location.state) {
+        return navigate(location.state);
+      }
       navigate("/");
     }
   };

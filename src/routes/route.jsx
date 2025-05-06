@@ -7,6 +7,7 @@ import AuthLayout from "../layouts/AuthLayout";
 import LoginPage from "../pages/LoginPage";
 import SignUpPage from "../pages/SignUpPage";
 import PageNotFound from "../pages/PageNotFound";
+import PrivateRoute from "./PrivateRoute";
 
 const router = createBrowserRouter([
   {
@@ -19,7 +20,11 @@ const router = createBrowserRouter([
       },
       {
         path: "/apps/:appName",
-        Component: AppDetailsPage,
+        element: (
+          <PrivateRoute>
+            <AppDetailsPage />
+          </PrivateRoute>
+        ),
       },
       {
         path: "/auth",
