@@ -2,6 +2,7 @@ import { use, useEffect, useState } from "react";
 import Apps from "../components/apps/Apps";
 import TrendingApps from "../components/trendingApps/TrendingApps";
 import AppsContext from "../context/AppsContext";
+import Banner from "../components/banner/Banner";
 
 export default function AppsPage() {
   const { apps } = use(AppsContext);
@@ -14,6 +15,7 @@ export default function AppsPage() {
   }, [apps]);
   return (
     <>
+      <Banner />
       <TrendingApps />
       {loading ? (
         <h1>Loading...</h1>

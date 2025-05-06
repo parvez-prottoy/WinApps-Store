@@ -8,25 +8,31 @@ export default function AppDetail({ app }) {
     name,
     developer,
     thumbnail,
-    banner,
+    gradients,
     downloads,
     category,
     rating,
     description,
     features,
     reviews,
+    text_color,
   } = app || {};
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
   return (
     <>
-      <div className="bg-primary-300 p-10 rounded-md mt-14 space-y-4">
+      <div
+        style={{
+          background: `linear-gradient(to right, ${app.gradients.start_color}, ${app.gradients.end_color})`,
+        }}
+        className={` p-10 rounded-md mt-14 space-y-4`}
+      >
         <div className="flex items-center gap-4">
           <img className="w-20 h-20" src={logo} alt={name} />
           <h2 className="text-4xl font-bold">{name}</h2>
         </div>
-        <div className="flex gap-2 text-sm text-gray-400">
+        <div className={`flex gap-2 text-sm text-${text_color}`}>
           <p className="flex items-center gap-1">
             {rating}
             <FaStar />
@@ -35,13 +41,15 @@ export default function AppDetail({ app }) {
           </p>
         </div>
         <p>{description}</p>
-        <button className="btn bg-info-400 text-primary-500 btn-wide btn-lg">
+        <button className="btn bg-info-400 text-primary-500 btn-wide btn-lg border-none">
           Install
         </button>
-        <p className="text-sm text-gray-400">Develop by {developer}</p>
-        <p className="text-sm text-gray-400">
-          Offers in-app purchases ({downloads} downloads)
-        </p>
+        <div className={`text-${text_color}`}>
+          <p className="text-sm ">Develop by {developer}</p>
+          <p className="text-sm ">
+            Offers in-app purchases ({downloads} downloads)
+          </p>
+        </div>
       </div>
       <div className="bg-primary-300 p-10 rounded-md mt-14">
         <h3 className="text-2xl font-bold mb-4">Description</h3>
