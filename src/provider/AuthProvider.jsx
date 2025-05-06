@@ -1,6 +1,11 @@
 import AuthContext from "../context/AuthContext";
 import auth from "../config/firebase.config";
-import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
+import {
+  createUserWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut,
+  updateProfile,
+} from "firebase/auth";
 import { useEffect, useState } from "react";
 import {
   validateConfirmPassword,
@@ -12,7 +17,7 @@ import toast from "react-hot-toast";
 
 export default function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [isLoading, setLoading] = useState(false);
+  const [isLoading, setLoading] = useState(true);
   const [isError, setError] = useState(false);
   const [errorMessage, setErrorMessage] = useState({
     name: "",
@@ -22,12 +27,16 @@ export default function AuthProvider({ children }) {
     error: "",
   });
   useEffect(() => {
-    const unsubscribe = auth.onAuthStateChanged((user) => {
-      setUser(user);
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      if (currentUser) {
+        setUser(currentUser);
+      } else {
+        setUser(null);
+      }
       setLoading(false);
     });
     return () => unsubscribe();
-  }, []);
+  }, [user]);
   // registerUser
   const registerUser = async ({
     name,
@@ -68,15 +77,19 @@ export default function AuthProvider({ children }) {
         displayName: name,
         photoURL: photoUrl,
       });
-      console.log(userCredential);
-      console.log(user);
+      setUser({
+        ...user,
+        displayName: name,
+        photoURL: photoUrl,
+      });
       setLoading(false);
       toast.success("User created successfully");
       return true;
     } catch (error) {
-      setErrorMessage({
+      setErrorMessage((prev) => ({
+        ...prev,
         error: error.message,
-      });
+      }));
       console.log(error.message);
       setError(true);
       setLoading(false);
@@ -84,9 +97,17 @@ export default function AuthProvider({ children }) {
   };
   // logoutUser
   const logoutUser = async () => {
-    await auth.signOut();
-    setUser(null);
-    toast.success("User logged out successfully");
+    setLoading(true);
+    try {
+      await signOut(auth);
+      setUser(null);
+      toast.success("User logged out successfully");
+    } catch (error) {
+      console.log(error.message);
+      toast.error("Failed to log out");
+    } finally {
+      setLoading(false);
+    }
   };
   return (
     <AuthContext.Provider

@@ -35,27 +35,29 @@ export default function Header() {
                 Login <CiLogin />
               </Link>
             ) : (
-              <div className="flex items-center gap-6">
-                {photoURL ? (
-                  <img
-                    src={photoURL}
-                    className="w-10 h-10 rounded-full"
-                    alt=""
-                  />
-                ) : (
-                  displayName && (
-                    <div className="w-10 h-10 bg-primary-300 rounded-full flex items-center justify-center font-bold cursor-pointer">
-                      {displayName[0]}
-                    </div>
-                  )
-                )}
-                <button
-                  onClick={logoutUser}
-                  className="btn bg-info-400 text-primary-500 px-6"
-                >
-                  Logout
-                </button>
-              </div>
+              user && (
+                <div className="flex items-center gap-6">
+                  {photoURL ? (
+                    <img
+                      src={photoURL}
+                      className="w-10 h-10 rounded-full"
+                      alt=""
+                    />
+                  ) : (
+                    displayName && (
+                      <div className="w-10 h-10 bg-primary-300 rounded-full flex items-center justify-center font-bold cursor-pointer">
+                        {displayName[0]}
+                      </div>
+                    )
+                  )}
+                  <button
+                    onClick={logoutUser}
+                    className="btn bg-info-400 text-primary-500 px-6"
+                  >
+                    Logout
+                  </button>
+                </div>
+              )
             ))}
         </div>
       </div>
