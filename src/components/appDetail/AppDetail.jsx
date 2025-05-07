@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-vars */
-import { use, useEffect } from "react";
+import { use, useEffect, useState } from "react";
 import { FaStar } from "react-icons/fa";
 
 export default function AppDetail({ app }) {
@@ -16,9 +16,13 @@ export default function AppDetail({ app }) {
     reviews,
     text_color,
   } = app || {};
+  const [isInstall, setIsInstall] = useState(false);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+  const handleInstall = () => {
+    setIsInstall(!isInstall);
+  };
   return (
     <>
       <div
@@ -42,9 +46,22 @@ export default function AppDetail({ app }) {
           </p>
         </div>
         <p>{description}</p>
-        <button className="btn bg-info-400 text-primary-500 btn-wide btn-lg border-none">
-          Install
-        </button>
+        {isInstall ? (
+          <button
+            onClick={handleInstall}
+            className="btn bg-info-400 text-primary-500 btn-wide btn-lg border-none"
+          >
+            UnInstall
+          </button>
+        ) : (
+          <button
+            onClick={handleInstall}
+            className="btn bg-info-400 text-primary-500 btn-wide btn-lg border-none"
+          >
+            Install
+          </button>
+        )}
+
         <div className={`text-${text_color}`}>
           <p className="text-sm ">Develop by {developer}</p>
           <p className="text-sm ">
@@ -65,7 +82,12 @@ export default function AppDetail({ app }) {
           <span className="text-sm text-gray-400">out of 5</span>
         </div>
         <p className="text-sm text-gray-400 mt-4">12/21/2024, {developer}</p>
-        <button className="btn bg-info-400 text-primary-500 btn-wide btn-lg mt-8">
+        <button
+          disabled={!isInstall}
+          className={`btn bg-info-400 text-primary-500 btn-wide btn-lg mt-8 border-none ${
+            isInstall || "cursor-not-allowed bg-info-400/50"
+          } `}
+        >
           Write a review
         </button>
       </div>

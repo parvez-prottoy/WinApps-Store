@@ -3,10 +3,13 @@ import { Navigate, useLocation } from "react-router";
 import AuthContext from "../context/AuthContext";
 
 export default function PrivateRoute({ children }) {
-  const { user } = use(AuthContext);
+  const { user, isLoading } = use(AuthContext);
   const location = useLocation();
+  if (isLoading) {
+    return <h1>Loading...</h1>;
+  }
   if (!user) {
-    return <Navigate to="/auth/login" state={location.pathname} replace />;
+    return <Navigate to="/auth/login" state={location?.pathname} replace />;
   }
   return children;
 }

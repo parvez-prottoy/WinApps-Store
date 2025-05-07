@@ -33,10 +33,10 @@ export default function AuthProvider({ children }) {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       if (currentUser) {
         setUser(currentUser);
+        setLoading(false);
       } else {
         setUser(null);
       }
-      setLoading(false);
     });
     return () => unsubscribe();
   }, [user]);
