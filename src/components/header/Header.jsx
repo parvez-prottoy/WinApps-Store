@@ -38,15 +38,22 @@ export default function Header() {
               user && (
                 <div className="flex items-center gap-6">
                   {photoURL ? (
-                    <img
-                      src={photoURL}
-                      className="w-10 h-10 rounded-full"
-                      alt=""
-                    />
+                    <div>
+                      <img
+                        className="w-[54px] rounded-full border border-gray-300"
+                        src={photoURL}
+                        alt=""
+                      />
+                    </div>
                   ) : (
                     displayName && (
-                      <div className="w-10 h-10 bg-primary-300 rounded-full flex items-center justify-center font-bold cursor-pointer">
-                        {displayName[0]}
+                      <div
+                        className="tooltip tooltip-left"
+                        data-tip={displayName}
+                      >
+                        <div className="w-10 h-10 bg-primary-300 rounded-full flex items-center justify-center font-bold cursor-pointer">
+                          {displayName[0]}
+                        </div>
                       </div>
                     )
                   )}
