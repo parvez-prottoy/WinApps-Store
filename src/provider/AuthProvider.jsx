@@ -156,6 +156,19 @@ export default function AuthProvider({ children }) {
       setLoading(false);
     }
   };
+  const updateUser = async ({ name, photoURL }) => {
+    await updateProfile(user, {
+      displayName: name,
+      photoURL: photoURL,
+    });
+    setUser({
+      ...user,
+      displayName: name,
+      photoURL,
+    });
+    toast.success("User updated successfully");
+    return true;
+  };
   return (
     <AuthContext.Provider
       value={{
@@ -167,6 +180,7 @@ export default function AuthProvider({ children }) {
         logoutUser,
         loginUser,
         googleSignIn,
+        updateUser,
       }}
     >
       {children}
