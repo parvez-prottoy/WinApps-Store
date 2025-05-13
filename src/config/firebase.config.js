@@ -2,12 +2,12 @@ import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_apiKey,
-  authDomain: import.meta.env.VITE_authDomain,
-  projectId: import.meta.env.VITE_projectId,
-  storageBucket: import.meta.env.VITE_storageBucket,
-  messagingSenderId: import.meta.env.VITE_messagingSenderId,
-  appId: import.meta.env.VITE_appId,
+  apiKey: "AIzaSyBz9MtD8yLqhruNXUtjeZgVKQGib9Jf074",
+  authDomain: "winapps-store.firebaseapp.com",
+  projectId: "winapps-store",
+  storageBucket: "winapps-store.firebasestorage.app",
+  messagingSenderId: "322563185635",
+  appId: "1:322563185635:web:7f3d7587ef1cef0d09ded6",
 };
 
 // Initialize Firebase
