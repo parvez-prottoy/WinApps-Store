@@ -1,6 +1,7 @@
 /* eslint-disable no-unused-vars */
 import { use, useEffect, useState } from "react";
 import { FaStar } from "react-icons/fa";
+import Modal from "../review/Modal";
 
 export default function AppDetail({ app }) {
   const {
@@ -17,14 +18,24 @@ export default function AppDetail({ app }) {
     text_color,
   } = app || {};
   const [isInstall, setIsInstall] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [review, setReview] = useState(null);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
   const handleInstall = () => {
     setIsInstall(!isInstall);
   };
+  console.log(review);
   return (
     <>
+      {isModalOpen && (
+        <Modal
+          isModalOpen={isModalOpen}
+          setIsModalOpen={setIsModalOpen}
+          setReview={setReview}
+        />
+      )}
       <div
         style={{
           background: `linear-gradient(to right, ${
@@ -83,6 +94,7 @@ export default function AppDetail({ app }) {
         </div>
         <p className="text-sm text-gray-400 mt-4">12/21/2024, {developer}</p>
         <button
+          onClick={() => setIsModalOpen(true)}
           disabled={!isInstall}
           className={`btn bg-info-400 text-primary-500 btn-wide btn-lg mt-8 border-none ${
             isInstall || "cursor-not-allowed bg-info-400/50"
@@ -113,6 +125,23 @@ export default function AppDetail({ app }) {
             </ul>
           </div>
         </div>
+      </div>
+
+      <div className="bg-primary-300 p-10 rounded-md mt-14">
+        <h3 className="text-2xl font-bold mb-4">Review</h3>
+        <hr className="my-4 text-gray-600" />
+        {!review && <p className="text-sm text-gray-400">No review yet</p>}
+        {review && (
+          <div className="grid grid-cols-1 gap-4">
+            <div className="space-y-2 bg-gray-600/20 p-4">
+              <p className="text-sm text-gray-400">
+                Name: {review?.user?.displayName}
+              </p>
+              <p className="text-sm text-gray-400">Rating: {review?.rating}</p>
+              <p className="text-sm text-gray-400">Review: {review?.review}</p>
+            </div>
+          </div>
+        )}
       </div>
     </>
   );
