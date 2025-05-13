@@ -43,7 +43,7 @@ export default function Header() {
                       data-tip={displayName}
                     >
                       <img
-                        className="w-[54px] rounded-full border border-gray-300 cursor-pointer"
+                        className="w-[54px] h-[54px] rounded-full border border-gray-300 cursor-pointer"
                         src={photoURL}
                         alt=""
                       />
