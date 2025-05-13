@@ -3,6 +3,7 @@ import Apps from "../components/apps/Apps";
 import TrendingApps from "../components/trendingApps/TrendingApps";
 import AppsContext from "../context/AppsContext";
 import Banner from "../components/banner/Banner";
+import Testimonials from "../components/testimonials/Testimonials";
 
 export default function AppsPage() {
   const { apps } = use(AppsContext);
@@ -24,6 +25,7 @@ export default function AppsPage() {
           <Apps key={index} categoryName={category} apps={apps} />
         ))
       )}
+      <Testimonials />
     </>
   );
 }
